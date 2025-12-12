@@ -7,16 +7,9 @@ export type Animation<R extends object> = (params: {
 
 export class AnimationController {
   private static isRunning = false;
-  private static animations = new Map<
-    string,
-    {
-      animation: Animation<any>;
-      lastTime: number;
-      state: any;
-    }
-  >();
+  private static animations = new Map();
 
-  static start<R extends object>(key: string, animation: Animation<R>) {
+  static start(key: string, animation: any) {
     const initialState = animation({
       deltaTime: 0,
       state: undefined,
