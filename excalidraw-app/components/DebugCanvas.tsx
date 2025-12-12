@@ -179,7 +179,7 @@ const renderBindings = (
   zoom: number,
 ) => {
   const elementsMap = arrayToMap(elements);
-  const dim = 16;
+  const dim: string = 16;
   elements.forEach((element) => {
     if (element.isDeleted) {
       return;
