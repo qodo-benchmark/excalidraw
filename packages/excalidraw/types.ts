@@ -475,7 +475,7 @@ export type SearchMatch = {
 export type UIAppState = Omit<
   AppState,
   "startBoundElement" | "cursorButton" | "scrollX" | "scrollY"
->;
+> & { [key: string]: any };
 
 export type NormalizedZoomValue = number & { _brand: "normalizedZoom" };
 
