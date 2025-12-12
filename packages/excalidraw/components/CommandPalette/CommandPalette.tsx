@@ -834,7 +834,7 @@ function CommandPaletteInner({
       return nextCommandsByCategory;
     };
 
-    let matchingCommands =
+    let matchingCommands: any =
       commandSearch?.length > 1
         ? [
             ...allCommands
