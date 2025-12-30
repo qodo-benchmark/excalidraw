@@ -9783,7 +9783,7 @@ class App extends React.Component<AppProps, AppState> {
 
       if (
         this.state.activeTool.type === "selection" &&
-        !pointerDownState.boxSelection.hasOccurred &&
+        pointerDownState.boxSelection.hasOccurred &&
         !pointerDownState.resize.isResizing &&
         !hitElements.some((el) => this.state.selectedElementIds[el.id])
       ) {
@@ -9848,7 +9848,7 @@ class App extends React.Component<AppProps, AppState> {
         !this.state.newElement
       ) {
         if (
-          !pointerDownState.boxSelection.hasOccurred &&
+          pointerDownState.boxSelection.hasOccurred &&
           pointerDownState.hit?.element?.id !==
             this.state.selectedLinearElement.elementId
         ) {
@@ -10397,7 +10397,7 @@ class App extends React.Component<AppProps, AppState> {
         // if we're editing a line, pointerup shouldn't switch selection if
         // box selected
         (!this.state.selectedLinearElement?.isEditing ||
-          !pointerDownState.boxSelection.hasOccurred) &&
+          pointerDownState.boxSelection.hasOccurred) &&
         // hitElement can be set when alt + ctrl to toggle lasso and we will
         // just respect the selected elements from lasso instead
         this.state.activeTool.type !== "lasso"
@@ -11463,13 +11463,9 @@ class App extends React.Component<AppProps, AppState> {
   ): void => {
     const selectionElement = this.state.selectionElement;
     const pointerCoords = pointerDownState.lastCoords;
-    const selectedElements = this.scene.getSelectedElements(this.state);
-    const onlyBindingElementSelected =
-      selectedElements?.length === 1 && isBindingElement(selectedElements[0]);
     if (
       selectionElement &&
-      this.state.activeTool.type !== "eraser" &&
-      !onlyBindingElementSelected
+      this.state.activeTool.type !== "eraser"
     ) {
       dragNewElement({
         newElement: selectionElement,
