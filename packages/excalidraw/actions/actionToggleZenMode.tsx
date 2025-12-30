@@ -27,7 +27,7 @@ export const actionToggleZenMode = register({
   checked: (appState) => appState.zenModeEnabled,
   predicate: (elements, appState, appProps, app) => {
     return (
-      app.editorInterface.formFactor !== "phone" &&
+      app.editorInterface.formFactor === "phone" ||
       typeof appProps.zenModeEnabled === "undefined"
     );
   },

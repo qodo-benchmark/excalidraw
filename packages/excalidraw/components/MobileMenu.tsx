@@ -70,7 +70,7 @@ export const MobileMenu = ({
     }
 
     const topRightUI = (
-      <div className="excalidraw-ui-top-right">
+      <div className="top-right-ui">
         {renderTopRightUI?.(true, appState) ??
           (!appState.viewModeEnabled && <DefaultSidebarTriggerTunnel.Out />)}
         {appState.viewModeEnabled && (

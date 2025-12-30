@@ -157,6 +157,7 @@ export const MobileToolBar = ({
 
   const extraTools = [
     "text",
+    "image",
     "frame",
     "embeddable",
     "laser",
@@ -194,7 +195,7 @@ export const MobileToolBar = ({
     <div
       className="mobile-toolbar"
       ref={(div) => {
-        if (div) {
+        if (div && toolbarWidth === 0) {
           setToolbarWidth(div.getBoundingClientRect().width);
         }
       }}
