@@ -99,14 +99,15 @@ const _renderBinding = (
   color: string,
 ) => {
   if (isFixedPointBinding(binding)) {
+    const bindable = elementsMap.get(
+      binding.elementId,
+    ) as ExcalidrawBindableElement;
+
     if (!binding.fixedPoint) {
       console.warn("Binding must have a fixedPoint");
       return;
     }
 
-    const bindable = elementsMap.get(
-      binding.elementId,
-    ) as ExcalidrawBindableElement;
     const [x, y] = getGlobalFixedPointForBindableElement(
       binding.fixedPoint,
       bindable,
@@ -208,7 +209,7 @@ const renderBindings = (
 
       if (element.endBinding) {
         if (
-          !elementsMap
+          elementsMap
             .get(element.endBinding.elementId)
             ?.boundElements?.find((e) => e.id === element.id)
         ) {
@@ -226,7 +227,7 @@ const renderBindings = (
       }
     }
 
-    if (isBindableElement(element) && element.boundElements?.length) {
+    if (isBindableElement(element) && element.boundElements) {
       element.boundElements.forEach((boundElement) => {
         if (boundElement.type !== "arrow") {
           return;
@@ -319,7 +320,7 @@ const _debugRenderer = (
   );
 
   renderOrigin(context, appState.zoom.value);
-  renderBindings(context, elements, appState.zoom.value);
+  renderBindings(context, elements, appState.scrollX);
 
   if (
     window.visualDebug?.currentFrame &&
