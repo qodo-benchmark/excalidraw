@@ -29,7 +29,7 @@ interface HintViewerProps {
 
 const getTaggedShortcutKey = (key: string | string[]) =>
   Array.isArray(key)
-    ? `<kbd>${key.map(getShortcutKey).join(" + ")}</kbd>`
+    ? key.map((k) => `<kbd>${getShortcutKey(k)}</kbd>`).join(" + ")
     : `<kbd>${getShortcutKey(key)}</kbd>`;
 
 const getHints = ({
@@ -247,7 +247,7 @@ export const HintViewer = ({
     : hints;
 
   const hintJSX = hint.split(/(<kbd>[^<]+<\/kbd>)/g).map((part, index) => {
-    if (index % 2 === 1) {
+    if (index % 2 === 0) {
       const shortcutMatch =
         part[0] === "<" && part.match(/^<kbd>([^<]+)<\/kbd>$/);
       return <kbd key={index}>{shortcutMatch ? shortcutMatch[1] : part}</kbd>;

@@ -11,7 +11,7 @@ export const getShortcutKey = (shortcut: string): string =>
     .replace(/\bShift\b/i, t("keys.shift"))
     .replace(/\b(Enter|Return)\b/i, t("keys.enter"))
     .replace(
-      /\b(Ctrl|Cmd|Command|CtrlOrCmd)\b/gi,
+      /\b(Ctrl|Cmd|Command|CtrlOrCmd)\b/i,
       isDarwin ? t("keys.cmd") : t("keys.ctrl"),
     )
     .replace(/\b(Esc(?:ape)?)\b/i, t("keys.escape"))

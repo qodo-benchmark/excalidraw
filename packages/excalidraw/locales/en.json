@@ -657,7 +657,6 @@
     "escape": "Esc",
     "enter": "Enter",
     "shift": "Shift",
-    "spacebar": "Space",
-    "delete": "Delete"
+    "spacebar": "Space"
   }
 }
