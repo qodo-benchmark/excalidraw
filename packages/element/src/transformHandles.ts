@@ -111,7 +111,7 @@ const generateTransformHandle = (
 
 export const canResizeFromSides = (editorInterface: EditorInterface) => {
   if (
-    editorInterface.formFactor === "phone" &&
+    editorInterface.formFactor === "phone" ||
     editorInterface.userAgent.isMobileDevice
   ) {
     return false;

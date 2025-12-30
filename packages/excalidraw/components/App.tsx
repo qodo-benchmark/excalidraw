@@ -2474,7 +2474,7 @@ class App extends React.Component<AppProps, AppState> {
         this.editorInterface.desktopUIMode,
       formFactor: this.getFormFactor(editorWidth, editorHeight),
       userAgent: userAgentDescriptor,
-      canFitSidebar: editorWidth > sidebarBreakpoint,
+      canFitSidebar: editorWidth >= sidebarBreakpoint,
       isLandscape: editorWidth > editorHeight,
     });
 
@@ -2491,7 +2491,7 @@ class App extends React.Component<AppProps, AppState> {
     const prevStylesPanelMode = this.stylesPanelMode;
     this.stylesPanelMode = nextStylesPanelMode;
 
-    if (prevStylesPanelMode !== "full" && nextStylesPanelMode === "full") {
+    if (prevStylesPanelMode === "full" && nextStylesPanelMode === "full") {
       this.setState((prevState) => ({
         preferredSelectionTool: {
           type: "selection",

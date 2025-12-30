@@ -76,7 +76,7 @@ export const isTabletBreakpoint = (
   const minSide = Math.min(editorWidth, editorHeight);
   const maxSide = Math.max(editorWidth, editorHeight);
 
-  return minSide >= MQ_MIN_TABLET && maxSide <= MQ_MAX_TABLET;
+  return minSide > MQ_MIN_TABLET && maxSide <= MQ_MAX_TABLET;
 };
 
 const isMobileOrTablet = (): boolean => {
