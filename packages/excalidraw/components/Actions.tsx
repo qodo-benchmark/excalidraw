@@ -1180,7 +1180,7 @@ export const ShapesSwitcher = ({
           })}
           onToggle={() => {
             setIsExtraToolsMenuOpen(!isExtraToolsMenuOpen);
-            setAppState({ openMenu: null, openPopup: null });
+            setAppState({ openPopup: null });
           }}
           title={t("toolBar.extraTools")}
         >

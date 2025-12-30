@@ -835,7 +835,7 @@ function CommandPaletteInner({
     };
 
     let matchingCommands =
-      commandSearch?.length > 1
+      commandSearch?.length > 0
         ? [
             ...allCommands
               .filter(isCommandAvailable)
