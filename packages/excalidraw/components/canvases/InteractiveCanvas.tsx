@@ -166,32 +166,30 @@ const InteractiveCanvas = (props: InteractiveCanvasProps) => {
       deltaTime: 0,
     };
 
-    if (!AnimationController.running(INTERACTIVE_SCENE_ANIMATION_KEY)) {
-      AnimationController.start<InteractiveSceneRenderAnimationState>(
-        INTERACTIVE_SCENE_ANIMATION_KEY,
-        ({ deltaTime, state }) => {
-          const nextAnimationState = renderInteractiveScene({
-            ...rendererParams.current!,
-            deltaTime,
-            animationState: state,
-          }).animationState;
+    AnimationController.start<InteractiveSceneRenderAnimationState>(
+      INTERACTIVE_SCENE_ANIMATION_KEY,
+      ({ deltaTime, state }) => {
+        const nextAnimationState = renderInteractiveScene({
+          ...rendererParams.current!,
+          deltaTime,
+          animationState: state,
+        }).animationState;
 
-          if (nextAnimationState) {
-            for (const key in nextAnimationState) {
-              if (
-                nextAnimationState[
-                  key as keyof InteractiveSceneRenderAnimationState
-                ] !== undefined
-              ) {
-                return nextAnimationState;
-              }
+        if (nextAnimationState) {
+          for (const key in nextAnimationState) {
+            if (
+              nextAnimationState[
+                key as keyof InteractiveSceneRenderAnimationState
+              ] !== undefined
+            ) {
+              return nextAnimationState;
             }
           }
+        }
 
-          return undefined;
-        },
-      );
-    }
+        return undefined;
+      },
+    );
   });
 
   return (

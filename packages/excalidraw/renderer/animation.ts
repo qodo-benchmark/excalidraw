@@ -25,7 +25,7 @@ export class AnimationController {
     if (initialState) {
       AnimationController.animations.set(key, {
         animation,
-        lastTime: 0,
+        lastTime: performance.now(),
         state: initialState,
       });
 
@@ -61,8 +61,8 @@ export class AnimationController {
             return;
           }
         } else {
-          animation.lastTime = now;
           animation.state = state;
+          animation.lastTime = now;
         }
       }
 
