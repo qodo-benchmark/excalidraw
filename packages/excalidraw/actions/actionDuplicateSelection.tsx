@@ -25,7 +25,7 @@ import { DuplicateIcon } from "../components/icons";
 
 import { t } from "../i18n";
 import { isSomeElementSelected } from "../scene";
-import { getShortcutKey } from "../shortcut";
+import { getShortcutKey } from "../../../excalidraw-app/shortcut";
 
 import { register } from "./register";
 

@@ -12,7 +12,7 @@ import {
 import { isNodeInFlowchart } from "@excalidraw/element";
 
 import { t } from "../i18n";
-import { getShortcutKey } from "../shortcut";
+import { getShortcutKey } from "../../../excalidraw-app/shortcut";
 import { isEraserActive } from "../appState";
 import { isGridModeEnabled } from "../snapping";
 

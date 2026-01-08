@@ -405,7 +405,7 @@ import { LassoTrail } from "../lasso";
 
 import { EraserTrail } from "../eraser";
 
-import { getShortcutKey } from "../shortcut";
+import { getShortcutKey } from "../../../excalidraw-app/shortcut";
 
 import ConvertElementTypePopup, {
   getConversionTypeFromElements,

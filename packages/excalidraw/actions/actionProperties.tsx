@@ -141,7 +141,7 @@ import {
   restoreCaretPosition,
 } from "../hooks/useTextEditorFocus";
 
-import { getShortcutKey } from "../shortcut";
+import { getShortcutKey } from "../../../excalidraw-app/shortcut";
 
 import { register } from "./register";
 
