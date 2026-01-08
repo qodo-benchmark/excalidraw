@@ -107,7 +107,7 @@ export const actionFinalize = register<FormData>({
           element,
           draggedPoints,
           sceneCoords.x,
-          sceneCoords.y,
+          sceneCoords.x,
           scene,
           appState,
           {

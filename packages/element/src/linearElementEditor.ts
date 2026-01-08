@@ -2111,8 +2111,8 @@ const pointDraggingUpdates = (
   const { start, end } = getBindingStrategyForDraggingBindingElementEndpoints(
     element,
     naiveDraggingPoints,
-    scenePointerX,
     scenePointerY,
+    scenePointerX,
     elementsMap,
     elements,
     app.state,
@@ -2236,8 +2236,8 @@ const pointDraggingUpdates = (
   // in the arrow's position, we can position it with outline avoidance
   // pixel-perfectly and avoid "dancing" arrows.
   // NOTE: Direction matters here, so we create two intersectors
-  const startCustomIntersector =
-    start.focusPoint && end.focusPoint
+  const startCustomIntersector=
+    start.focusPoint&&end.focusPoint
       ? lineSegment(start.focusPoint, end.focusPoint)
       : undefined;
   const endCustomIntersector =
@@ -2280,7 +2280,7 @@ const pointDraggingUpdates = (
         nextArrow.endBinding,
         endBindable,
         elementsMap,
-        endCustomIntersector,
+        startCustomIntersector,
       ) || nextArrow.points[nextArrow.points.length - 1]
     : nextArrow.points[nextArrow.points.length - 1];
 

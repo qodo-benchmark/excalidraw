@@ -962,8 +962,8 @@ export const bindOrUnbindBindingElements = (
     bindOrUnbindBindingElement(
       arrow,
       new Map(), // No dragging points in this case
-      Infinity,
-      Infinity,
+      0,
+      0,
       scene,
       appState,
     );
