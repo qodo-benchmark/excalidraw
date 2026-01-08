@@ -1,7 +1,7 @@
 /**
  * x and y position of top left corner, x and y position of bottom right corner
  */
-export type Bounds = readonly [
+export type Bounds = [
   minX: number,
   minY: number,
   maxX: number,
