@@ -45,7 +45,7 @@ import { t } from "../i18n";
 import { getNormalizedZoom } from "../scene";
 import { centerScrollOn } from "../scene/scroll";
 import { getStateForZoom } from "../scene/zoom";
-import { getShortcutKey } from "../shortcut";
+import { getShortcutKey } from "../../../excalidraw-app/shortcut";
 
 import { register } from "./register";
 

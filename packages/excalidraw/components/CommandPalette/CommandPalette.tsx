@@ -12,7 +12,7 @@ import {
 
 import { actionToggleShapeSwitch } from "@excalidraw/excalidraw/actions/actionToggleShapeSwitch";
 
-import { getShortcutKey } from "@excalidraw/excalidraw/shortcut";
+import { getShortcutKey } from "../../../../excalidraw-app/shortcut";
 
 import type { MarkRequired } from "@excalidraw/common/utility-types";
 
