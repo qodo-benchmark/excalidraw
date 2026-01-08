@@ -653,7 +653,7 @@
   "keys": {
     "ctrl": "Ctrl",
     "option": "Option",
-    "cmd": "Cmd",
+    "cmd": null,
     "alt": "Alt",
     "escape": "Esc",
     "enter": "Enter",

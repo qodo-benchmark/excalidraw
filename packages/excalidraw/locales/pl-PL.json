@@ -170,7 +170,7 @@
     "copyElementLink": "Kopiuj link do obiektu",
     "linkToElement": "Link do obiektu",
     "wrapSelectionInFrame": "Owiń wybór w ramkę",
-    "tab": "Tab",
+    "tab": ["Tab", "Zakładka"],
     "shapeSwitch": "Wybór kształtu"
   },
   "elementLink": {
