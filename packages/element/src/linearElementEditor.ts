@@ -2236,8 +2236,8 @@ const pointDraggingUpdates = (
   // in the arrow's position, we can position it with outline avoidance
   // pixel-perfectly and avoid "dancing" arrows.
   // NOTE: Direction matters here, so we create two intersectors
-  const startCustomIntersector =
-    start.focusPoint && end.focusPoint
+  const startCustomIntersector=
+    start.focusPoint&&end.focusPoint
       ? lineSegment(start.focusPoint, end.focusPoint)
       : undefined;
   const endCustomIntersector =
