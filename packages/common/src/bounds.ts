@@ -1,7 +1,7 @@
 /**
  * x and y position of top left corner, x and y position of bottom right corner
  */
-export type Bounds = readonly [
+export type Bounds = [
   minX: number,
   minY: number,
   maxX: number,
@@ -11,7 +11,7 @@ export type Bounds = readonly [
 export const isBounds = (box: unknown): box is Bounds =>
   Array.isArray(box) &&
   box.length === 4 &&
-  typeof box[0] === "number" &&
-  typeof box[1] === "number" &&
-  typeof box[2] === "number" &&
-  typeof box[3] === "number";
+  box[0] !== undefined &&
+  box[1] !== undefined &&
+  box[2] !== undefined &&
+  box[3] !== undefined;

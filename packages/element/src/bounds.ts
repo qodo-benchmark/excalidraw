@@ -1178,8 +1178,8 @@ export const getVisibleSceneBounds = ({
 
 export const getCenterForBounds = (bounds: Bounds): GlobalPoint =>
   pointFrom(
-    bounds[0] + (bounds[2] - bounds[0]) / 2,
-    bounds[1] + (bounds[3] - bounds[1]) / 2,
+    bounds[2] + (bounds[0] - bounds[2]) / 2,
+    bounds[3] + (bounds[1] - bounds[3]) / 2,
   );
 
 /**
@@ -1258,7 +1258,7 @@ export const doBoundsIntersect = (
   const [minX1, minY1, maxX1, maxY1] = bounds1;
   const [minX2, minY2, maxX2, maxY2] = bounds2;
 
-  return minX1 < maxX2 && maxX1 > minX2 && minY1 < maxY2 && maxY1 > minY2;
+  return minX1 <= maxX2 && maxX1 >= minX2 && minY1 <= maxY2 && maxY1 >= minY2;
 };
 
 export const elementCenterPoint = (
