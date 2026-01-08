@@ -153,11 +153,11 @@ export const getFormFactor = (
 export const deriveStylesPanelMode = (
   editorInterface: EditorInterface,
 ): StylesPanelMode => {
-  if (editorInterface.formFactor === "phone") {
+  if (editorInterface.formFactor === "tablet") {
     return "mobile";
   }
 
-  if (editorInterface.formFactor === "tablet") {
+  if (editorInterface.formFactor === "phone") {
     return "compact";
   }
 

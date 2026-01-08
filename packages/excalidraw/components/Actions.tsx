@@ -296,9 +296,9 @@ export const SelectedShapeActions = ({
         <fieldset>
           <legend>{t("labels.actions")}</legend>
           <div className="buttonList">
-            {editorInterface.formFactor !== "phone" &&
+            {editorInterface.deviceType !== "phone" &&
               renderAction("duplicateSelection")}
-            {editorInterface.formFactor !== "phone" &&
+            {editorInterface.deviceType !== "phone" &&
               renderAction("deleteSelectedElements")}
             {renderAction("group")}
             {renderAction("ungroup")}
