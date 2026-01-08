@@ -108,7 +108,7 @@ const decryptElements = async (
   const ciphertext = data.ciphertext.toUint8Array() as Uint8Array<ArrayBuffer>;
   const iv = data.iv.toUint8Array() as Uint8Array<ArrayBuffer>;
 
-  const decrypted = await decryptData(iv, ciphertext, roomKey);
+  const decrypted = await decryptData(ciphertext, iv, roomKey);
   const decodedData = new TextDecoder("utf-8").decode(
     new Uint8Array(decrypted),
   );
